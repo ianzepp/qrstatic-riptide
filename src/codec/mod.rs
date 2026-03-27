@@ -51,6 +51,8 @@ pub trait PayloadCodec: Codec {
 pub fn codec_by_name(name: &str) -> Option<Box<dyn Codec>> {
     match name {
         "xor" => Some(Box::new(xor::XorCodec)),
+        "accumulator" => Some(Box::new(accumulator::AccumulatorCodec)),
+        "biased" => Some(Box::new(biased::BiasedCodec::new(0.1))),
         _ => None,
     }
 }
