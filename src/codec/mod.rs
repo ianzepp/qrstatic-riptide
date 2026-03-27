@@ -48,9 +48,9 @@ pub trait PayloadCodec: Codec {
 }
 
 /// Look up a codec by name.
-pub fn codec_by_name(_name: &str) -> Option<Box<dyn Codec>> {
-    match _name {
-        // Implementations will be added in later phases
+pub fn codec_by_name(name: &str) -> Option<Box<dyn Codec>> {
+    match name {
+        "xor" => Some(Box::new(xor::XorCodec)),
         _ => None,
     }
 }
