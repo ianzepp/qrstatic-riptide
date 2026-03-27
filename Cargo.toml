@@ -1,0 +1,11 @@
+[package]
+name = "qrstatic"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# intentionally empty — zero external deps is a hard requirement
+
+[[bin]]
+name = "qrstatic"
+path = "src/main.rs"
